@@ -1,9 +1,9 @@
-# Khai báo sử dụng AI (AI Usage Log)
+# Khai báo sử dụng AI (AI Usage Log) - tuần 1
 
 **Đề tài:** Backtracking Search for the N-Queens Problem  
 **Học phần:** Cấu trúc dữ liệu và Giải thuật – DASA240179E_01FIE  
 **Nhóm:** Tần Hào Kiệt (25110031) và Trần Thanh Duy (25110012)  
-**Công cụ:** ChatGPT (6.2 Astra Medium)  
+**Công cụ tuần 1:** ChatGPT (6.2 Astra Medium)  
 **Phạm vi:** Các trao đổi của Tần Hào Kiệt và Trần Thanh Duy với ChatGPT trong ngày 08–09/12/2026.
 
 ## Nhật ký sử dụng
