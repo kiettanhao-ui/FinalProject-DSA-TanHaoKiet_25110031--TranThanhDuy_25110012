@@ -13,3 +13,17 @@
 | 08/12/2026 | Đọc đề, xem repository và chuẩn bị báo cáo tuần 1. | AI đọc mã nguồn ở trên github, biên dịch và chạy lại chương trình có sẵn để kiểm tra các trường hợp nhỏ. AI soạn bản nháp báo cáo, tìm tài liệu tham khảo và đề xuất biến thể ô cấm, phương pháp Dancing Links và ứng dụng tạo câu đố. Các đề xuất này được ghi trong bản nháp để nhóm cân nhắc. |
 | 08/12/2026 | Nhận xét và chỉnh trực tiếp báo cáo Requirement 1. | AI tính lại các hệ số hồi quy từ bảng số node, thống nhất ký hiệu số node và thời gian, bổ sung ví dụ cắt tỉa trên bàn 4 × 4 và giải thích giới hạn của mô hình tại N = 14. |
 | 09/12/2026 | Dùng bảng tính Excel để trình bày biểu đồ benchmark. | AI đối chiếu 14 dòng dữ liệu và 7 cột trong file Excel Duy cung cấp với CSV, kiểm tra trục log và đường hồi quy, rồi sửa báo cáo để liên kết tới bảng tính và bổ sung công thức Excel để kiểm tra kết quả. |
+
+# Khai báo sử dụng AI (AI Usage Log) - tuần 2
+
+**Công cụ tuần 2:** ChatGPT (6.2 Astra Medium) 
+
+**Phạm vi:** Requirement 2 (chạy solver bitmask với N = 16–20), Requirement 3 (bàn cờ có ô cấm) và tài liệu tuần 2.
+
+## Nhật ký sử dụng
+
+| Ngày | Yêu cầu đặt ra | AI đã hỗ trợ |
+|---|---|---|
+| 17/12/2026 | Sửa solver để thử bàn cờ có ô cấm và so sánh với bàn thường. | AI gợi ý cấm ô ở cột `(2*r + 1) % N` trên hàng `r` (đếm từ 0), viết mã mẫu để bỏ ô đó khỏi các vị trí được chọn và hướng dẫn xuất CSV cho hai loại bàn. |
+| 18/12/2026 | Phân tích kết quả biến thể ô cấm cho Requirement 3. | Từ CSV do nhóm chạy, AI kiểm tra lại số nghiệm và số node, tính mức giảm so với bàn thường, tạo biểu đồ Excel. |
+| 18/12/2026 | Bổ sung kết quả N = 20 vào báo cáo Requirement 2. | AI dùng CSV của nhóm để phân tích mức tăng số node và thời gian từ N = 19 lên N = 20, đối chiếu số node ở N = 16–19 với số liệu công bố và cập nhật bản nháp báo cáo cùng biểu đồ Excel. |
