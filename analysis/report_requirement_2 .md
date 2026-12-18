@@ -65,7 +65,7 @@ Nhóm dùng dãy A319283 để đối chiếu số node của cây quay lui và 
 | 18 → 19 | 7,78 lần | 9,13 lần |
 | 19 → 20 | 8,16 lần | 10,82 lần |
 
-![Tỷ số số node và thời gian khi tăng N từ 16 đến 20](requirement_2_node_growth.png)
+![Tỷ số số node và thời gian khi tăng N từ 16 đến 20](Mức_tăng_số_node.png)
 
 **Hình 1.** Mỗi cặp cột so sánh một bàn cờ với bàn có kích thước nhỏ hơn một đơn vị.
 
