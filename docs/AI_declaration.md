@@ -17,6 +17,7 @@
 # Khai báo sử dụng AI (AI Usage Log) - tuần 2
  
 **Công cụ tuần 2:** ChatGPT (6.2 Astra Medium)
+
 **Phạm vi:** Requirement 2 (chạy solver bitmask với N = 16–20), Requirement 3 (bàn cờ có ô cấm) và tài liệu tuần 2.
 
 ## Nhật ký sử dụng
