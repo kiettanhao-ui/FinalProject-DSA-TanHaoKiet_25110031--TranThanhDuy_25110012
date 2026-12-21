@@ -29,7 +29,7 @@ Từ N = 19 lên 20, số node tăng 8,16 lần và thời gian đo tăng 10,82 
 Ở N = 14, ô cấm làm số nghiệm giảm 60,99% và số node giảm 51,80%. Khi một vị trí bị cấm, solver bỏ cả nhánh bắt đầu tại vị trí đó. Thời gian trong bảng là số đo của từng lượt chạy.
 
 ## Phân công
-Theo phân công tuần 2 trong [README.md](https://github.com/kiettanhao-ui/FinalProject-DSA-TanHaoKiet_25110031--TranThanhDuy_25110012/blob/edit_readme/README.md)
+Theo phân công tuần 2 trong [README.md](https://github.com/kiettanhao-ui/FinalProject-DSA-TanHaoKiet_25110031--TranThanhDuy_25110012/blob/main/README.md)
 - **Tần Hào Kiệt (25110031)** chạy và theo dõi lượt N = 20, tổng hợp số liệu, phân tích, giải thích, trình bày kết quả bằng biểu đồ và báo cáo tuần.
 - **Trần Thanh Duy (25110012)** chạy benchmark N = 16-19 và chạy benchmark bàn thường và bàn có ô cấm, xuất CSV và đưa mã nguồn, kết quả, báo cáo cùng biểu đồ lên GitHub.
 
