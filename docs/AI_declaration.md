@@ -27,3 +27,18 @@
 | 17/12/2026 | Sửa solver để thử bàn cờ có ô cấm và so sánh với bàn thường. | AI gợi ý cấm ô ở cột `(2*r + 1) % N` trên hàng `r` (đếm từ 0), viết mã mẫu để bỏ ô đó khỏi các vị trí được chọn và hướng dẫn xuất CSV cho hai loại bàn. |
 | 18/12/2026 | Phân tích kết quả biến thể ô cấm cho Requirement 3. | Từ CSV do nhóm chạy, AI kiểm tra lại số nghiệm và số node, tính mức giảm so với bàn thường, tạo biểu đồ Excel. |
 | 18/12/2026 | Bổ sung kết quả N = 20 vào báo cáo Requirement 2. | AI dùng CSV của nhóm để phân tích mức tăng số node và thời gian từ N = 19 lên N = 20, đối chiếu số node ở N = 16–19 với số liệu công bố và cập nhật bản nháp báo cáo cùng biểu đồ Excel. |
+
+# Khai báo sử dụng AI (AI Usage Log) - tuần 3
+
+**Đề tài:** Backtracking Search for the N-Queens Problem  
+**Học phần:** Cấu trúc dữ liệu và Giải thuật – DASA240179E_01FIE  
+**Nhóm:** Tần Hào Kiệt (25110031) và Trần Thanh Duy (25110012)  
+**Công cụ tuần 3:** ChatGPT (6.2 Astra Medium)
+**Phạm vi:** Biến thể ô cấm ở N = 15–20, mô hình tăng trưởng, so sánh bitmask với Algorithm X (requirement 4) và tài liệu tuần 3.
+
+## Nhật ký sử dụng
+
+| Ngày | Yêu cầu đặt ra | AI đã hỗ trợ |
+|---|---|---|
+| 25/12/2026 | Khớp mô hình tăng trưởng cho bàn thường ở dải N lớn. | AI dùng CSV của nhóm để khớp mô hình trên thang log cho số nghiệm ở N = 16–20 và số node ở N = 16–19. AI đối chiếu với OEIS và so sánh số node dự đoán ở N = 20 với kết quả nhóm đo được. |
+| 25/12/2026 | Kiểm tra kết quả Requirement 4 và giải thích sự khác nhau giữa Algorithm X và bitmask. | AI đọc mã Algorithm X của nhóm, biên dịch ở N = 8, 10, 12 để kiểm tra số nghiệm và số node. Từ CSV của hai solver, AI đối chiếu tám kích thước và giúp giải thích vì sao ở N = 18 Algorithm X duyệt ít node hơn nhưng chạy lâu hơn. |
