@@ -118,3 +118,60 @@ Chương trình chạy hai loại bàn ở bốn kích thước và ghi tám dò
 | 4. So sánh với một kỹ thuật tìm kiếm chính xác | Cần chạy hai phương pháp trên cùng bộ đầu vào và trích dẫn tài liệu nghiên cứu. |
 | 5. Ánh xạ sang bài toán ứng dụng | Cần mô tả đầu vào, ràng buộc và ý nghĩa của nghiệm trong ứng dụng đã chọn. |
 
+## Thành viên và phân công dự kiến tuần 3
+
+| Thành viên | MSSV | Công việc |
+|---|---|---|
+| Tần Hào Kiệt | 25110031 | Chạy bàn có ô cấm ở N = 20. Tổng hợp dữ liệu N = 15–20, đối chiếu hai loại bàn, trình bày biểu đồ và viết báo cáo tuần. |
+| Trần Thanh Duy | 25110012 | Chạy benchmark ô cấm ở N = 15–19 và xuất CSV. Cài đặt Algorithm X, chạy trên bàn thường và so sánh kết quả với bitmask ở cùng kích thước. |
+
+## Bài toán và cách giải
+
+- **Requirement 3 — Mở rộng biến thể ô cấm.** Nhóm tiếp tục dùng quy tắc của tuần 2: ở hàng `r`, ô thuộc cột `(2*r + 1) % N` bị cấm. Với mỗi N từ 15 đến 20, nhóm so sánh số nghiệm, số node và thời gian chạy giữa bàn thường và bàn có ô cấm.
+- **Requirement 4 — So sánh bitmask với Algorithm X.** Trên bàn thường, mỗi ô là một lựa chọn đặt hậu. Mỗi hàng và cột phải có đúng một hậu, mỗi đường chéo có tối đa một hậu. Algorithm X chọn hàng hoặc cột còn ít ô hợp lệ nhất để thử trước. Chương trình của nhóm dùng vector và cờ để loại các ô xung đột rồi khôi phục khi quay lui. [Mã nguồn](src/algorithm_x_nqueen.cpp) · [Donald E. Knuth, *Dancing Links*](https://arxiv.org/abs/cs/0011047)
+
+## Biên dịch và chạy
+
+Từ thư mục gốc của repo, mở PowerShell và vào thư mục mã nguồn:
+
+```powershell
+cd src
+```
+
+**Bàn có ô cấm.** Trong [obstacle_benchmark.cpp](src/obstacle_benchmark.cpp), đổi `test_sizes` thành các kích thước muốn đo, ví dụ `{15, 16, 17, 18, 19}` hoặc `{20}`. Bản trên main chạy cả bàn thường và bàn có ô cấm cho mỗi N. Trước khi biên dịch, đổi tên CSV trong `ofstream` sang một tên mới, ví dụ `../results/obstacles_rerun_20.csv`, để giữ kết quả của nhóm.
+
+```powershell
+g++ -std=c++17 -O2 obstacle_benchmark.cpp -o obstacle_benchmark.exe
+.\obstacle_benchmark.exe
+```
+
+**Algorithm X.** Trong [algorithm_x_nqueen.cpp](src/algorithm_x_nqueen.cpp), danh sách `testSizes` mặc định gồm 8, 10, 12, 14, 15, 16, 17. Để chạy riêng N = 18, đổi thành `{18}`. Chọn tên CSV đầu ra mới trước mỗi lượt chạy rồi biên dịch lại:
+
+```powershell
+g++ -std=c++17 -O2 algorithm_x_nqueen.cpp -o algorithm_x_nqueen.exe
+.\algorithm_x_nqueen.exe
+```
+
+## Báo cáo và kết quả
+
+| Tài liệu | Nội dung |
+|---|---|
+| [CSV ô cấm N = 15–19](results/requirement3_results_15-19.csv) · [CSV ô cấm N = 20](results/requirement3_results_20.csv) | 12 dòng dữ liệu, mỗi N có một dòng bàn thường và một dòng bàn có ô cấm. |
+| [Excel so sánh N = 15–20](results/benchmark_obstacles_N_15-20_requirement_3.xlsx) · [Ảnh biểu đồ số node](analysis/requirement_3_node_growth_obstacles_N_15-20.png) | Đối chiếu số node giữa hai loại bàn. Trục tung của biểu đồ dùng thang log cơ số 10. |
+| [CSV Algorithm X cho bảy kích thước](results/requirement4_algorithm_x_results.csv) · [CSV Algorithm X ở N = 18](results/requirement4_algorithm_x_results_18.csv) | Số nghiệm, số node và thời gian tìm kiếm trên bàn thường ở N = 8, 10, 12, 14, 15, 16, 17, 18. |
+
+Ở **N = 20**, số nghiệm giảm từ **39.029.188.884** trên bàn thường xuống **14.910.291.680** trên bàn có ô cấm. Số node của bàn có ô cấm là **khoảng 1,69948 × 10¹²** theo độ chính xác trong CSV. Thời gian ghi nhận tương ứng là **51.604,21 giây** và **40.172,30 giây**. Ở N = 15 và N = 18, bàn có ô cấm cũng duyệt ít node hơn nhưng mất nhiều thời gian hơn trong các lượt đo của nhóm.
+
+![So sánh số node của bàn thường và bàn có ô cấm ở N từ 15 đến 20](analysis/requirement_3_node_growth_obstacles_N_15-20.png)
+
+Ở **N = 18**, cả hai thuật toán tìm được **666.090.624 nghiệm**. Algorithm X duyệt **13.855.738.543 node** trong **12.807,69 giây**. Bitmask duyệt **59.365.844.491 node** trong **522,33 giây**. Mỗi node của Algorithm X còn có bước đếm ứng viên và khôi phục các lựa chọn, nên số node và thời gian cần được xem cùng nhau. [CSV bitmask N = 18](results/benchmark_large_18.csv)
+
+## Tiến độ vòng cuối
+
+| Yêu cầu | Tiến độ đến hết tuần 3 |
+|---|---|
+| 1. Phân tích cây tìm kiếm và hồi quy số node | Có phân tích cho N = 1–14 từ tuần 1. [Báo cáo Requirement 1](analysis/report_requirement_1.md) |
+| 2. Mở rộng đến N = 16–20+ | Có kết quả bàn thường N = 16–20 từ tuần 2, dùng để đối chiếu với các lượt đo mới. [Báo cáo Requirement 2](analysis/report_requirement_2%20.md) |
+| 3. Tổng quát hóa một biến thể | Đã bổ sung sáu kích thước N = 15–20 cho bàn có ô cấm. CSV, Excel và ảnh số node đã có trên main. |
+| 4. So sánh với một kỹ thuật tìm kiếm chính xác | Đã có mã Algorithm X và CSV cho tám kích thước; số nghiệm khớp với bitmask ở cả tám. Cần tổng hợp phần phân tích và tài liệu tham khảo trong báo cáo Requirement 4. |
+| 5. Ánh xạ sang bài toán ứng dụng | Cần chọn ứng dụng và mô tả đầu vào, ràng buộc, ý nghĩa của nghiệm. |
