@@ -30,10 +30,8 @@
 
 # Khai báo sử dụng AI (AI Usage Log) - tuần 3
 
-**Đề tài:** Backtracking Search for the N-Queens Problem  
-**Học phần:** Cấu trúc dữ liệu và Giải thuật – DASA240179E_01FIE  
-**Nhóm:** Tần Hào Kiệt (25110031) và Trần Thanh Duy (25110012)  
 **Công cụ tuần 3:** ChatGPT (6.2 Astra Medium)
+
 **Phạm vi:** Biến thể ô cấm ở N = 15–20, mô hình tăng trưởng, so sánh bitmask với Algorithm X (requirement 4) và tài liệu tuần 3.
 
 ## Nhật ký sử dụng
