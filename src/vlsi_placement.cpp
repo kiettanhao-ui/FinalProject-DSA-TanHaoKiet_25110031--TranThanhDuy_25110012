@@ -1,5 +1,3 @@
-// Requirement 5: N-Queens bitmask solver mapped onto a simplified VLSI macro placement.
-// Build: g++ -std=c++17 -O2 vlsi_placement.cpp -o vlsi      Run: ./vlsi
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
